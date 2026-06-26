@@ -1,0 +1,533 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Sheet 5 (Exercise 16)},
+  pdfauthor={Abul Hossain},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Sheet 5 (Exercise 16)}
+\author{Abul Hossain}
+\date{2026-06-23}
+
+\begin{document}
+\maketitle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"drc"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## The following package(s) will be installed:
+## - drc [3.0-1]
+## These packages will be installed into "C:/Users/USER/OneDrive/Desktop/Sheet 5(Exercise 16)/Sheet 5 (Exercise 16)/renv/library/windows/R-4.6/x86_64-w64-mingw32".
+## 
+## # Installing packages --------------------------------------------------------
+## [32m✔[0m drc 3.0-1                                [linked from cache]
+## Successfully installed 1 package in 9.9 milliseconds.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{load}\NormalTok{(}\StringTok{"C:/Users/USER/OneDrive/Desktop/Sheet 5(Exercise 16)/Sheet 5 (Exercise 16)/Binomial{-}DoseResponse.RData"}\NormalTok{)}
+\NormalTok{dat }\OtherTok{\textless{}{-}}\NormalTok{ binom.events}
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{prop }\OtherTok{\textless{}{-}}\NormalTok{ dat}\SpecialCharTok{$}\NormalTok{events }\SpecialCharTok{/}\NormalTok{ dat}\SpecialCharTok{$}\NormalTok{total}
+\NormalTok{dat}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      dose events total treat       prop
+## 1   0.000      2    39    T1 0.05128205
+## 2   0.316      4    38    T1 0.10526316
+## 3   0.562     19    45    T1 0.42222222
+## 4   1.000     27    40    T1 0.67500000
+## 5   3.160     36    39    T1 0.92307692
+## 6   5.620     35    37    T1 0.94594595
+## 7  10.000     38    39    T1 0.97435897
+## 8   0.000      8    42    T2 0.19047619
+## 9   0.316      7    38    T2 0.18421053
+## 10  0.562      6    20    T2 0.30000000
+## 11  1.000     26    45    T2 0.57777778
+## 12  3.160     31    43    T2 0.72093023
+## 13  5.620     34    35    T2 0.97142857
+## 14 10.000     37    37    T2 1.00000000
+## 15  0.000      3    44    T3 0.06818182
+## 16  0.316      9    43    T3 0.20930233
+## 17  0.562     19    42    T3 0.45238095
+## 18  1.000     29    37    T3 0.78378378
+## 19  3.160     32    34    T3 0.94117647
+## 20  5.620     35    35    T3 1.00000000
+## 21 10.000     23    24    T3 0.95833333
+\end{verbatim}
+
+The binomial likelihood is maximized directly. For the 4pLL model the
+response probability is
+
+\[
+p(x)=c+\frac{d-c}{1+(x/e)^b}.
+\]
+
+At dose zero the limiting response is \(c\). Transformed parameters are
+used so that the fitted probabilities stay in \((0,1)\), \(e>0\), and
+the fitted curves are increasing.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{logit }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(z) }\FunctionTok{log}\NormalTok{(z }\SpecialCharTok{/}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ z))}
+\NormalTok{invlogit }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(z) }\DecValTok{1} \SpecialCharTok{/}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{+} \FunctionTok{exp}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{z))}
+
+\NormalTok{prob\_4pll }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(dose, par) \{}
+\NormalTok{  b }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"b"}\NormalTok{]; c0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"c"}\NormalTok{]; d0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"d"}\NormalTok{]; e0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"e"}\NormalTok{]}
+\NormalTok{  p }\OtherTok{\textless{}{-}}\NormalTok{ c0 }\SpecialCharTok{+}\NormalTok{ (d0 }\SpecialCharTok{{-}}\NormalTok{ c0) }\SpecialCharTok{/}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{+}\NormalTok{ (dose }\SpecialCharTok{/}\NormalTok{ e0)}\SpecialCharTok{\^{}}\NormalTok{b)}
+\NormalTok{  p[dose }\SpecialCharTok{==} \DecValTok{0}\NormalTok{] }\OtherTok{\textless{}{-}}\NormalTok{ c0}
+  \FunctionTok{pmin}\NormalTok{(}\FunctionTok{pmax}\NormalTok{(p, }\FloatTok{1e{-}8}\NormalTok{), }\DecValTok{1} \SpecialCharTok{{-}} \FloatTok{1e{-}8}\NormalTok{)}
+\NormalTok{\}}
+
+\NormalTok{eta\_to\_4pll }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(eta) \{}
+\NormalTok{  c0 }\OtherTok{\textless{}{-}} \FunctionTok{invlogit}\NormalTok{(eta[}\DecValTok{2}\NormalTok{])}
+\NormalTok{  d0 }\OtherTok{\textless{}{-}}\NormalTok{ c0 }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ c0) }\SpecialCharTok{*} \FunctionTok{invlogit}\NormalTok{(eta[}\DecValTok{3}\NormalTok{])}
+  \FunctionTok{c}\NormalTok{(}\AttributeTok{b =} \SpecialCharTok{{-}}\FunctionTok{exp}\NormalTok{(eta[}\DecValTok{1}\NormalTok{]), }\AttributeTok{c =}\NormalTok{ c0, }\AttributeTok{d =}\NormalTok{ d0, }\AttributeTok{e =} \FunctionTok{exp}\NormalTok{(eta[}\DecValTok{4}\NormalTok{]))}
+\NormalTok{\}}
+
+\NormalTok{nll\_4pll }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(eta, }\AttributeTok{data =}\NormalTok{ dat) \{}
+\NormalTok{  par }\OtherTok{\textless{}{-}} \FunctionTok{eta\_to\_4pll}\NormalTok{(eta)}
+\NormalTok{  p }\OtherTok{\textless{}{-}} \FunctionTok{prob\_4pll}\NormalTok{(data}\SpecialCharTok{$}\NormalTok{dose, par)}
+  \SpecialCharTok{{-}}\FunctionTok{sum}\NormalTok{(}\FunctionTok{dbinom}\NormalTok{(data}\SpecialCharTok{$}\NormalTok{events, data}\SpecialCharTok{$}\NormalTok{total, p, }\AttributeTok{log =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{\}}
+
+\NormalTok{prob\_3pll }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(dose, par) \{}
+\NormalTok{  b }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"b"}\NormalTok{]; c0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"c"}\NormalTok{]; e0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"e"}\NormalTok{]}
+\NormalTok{  p }\OtherTok{\textless{}{-}}\NormalTok{ c0 }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ c0) }\SpecialCharTok{/}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{+}\NormalTok{ (dose }\SpecialCharTok{/}\NormalTok{ e0)}\SpecialCharTok{\^{}}\NormalTok{b)}
+\NormalTok{  p[dose }\SpecialCharTok{==} \DecValTok{0}\NormalTok{] }\OtherTok{\textless{}{-}}\NormalTok{ c0}
+  \FunctionTok{pmin}\NormalTok{(}\FunctionTok{pmax}\NormalTok{(p, }\FloatTok{1e{-}8}\NormalTok{), }\DecValTok{1} \SpecialCharTok{{-}} \FloatTok{1e{-}8}\NormalTok{)}
+\NormalTok{\}}
+
+\NormalTok{eta\_to\_3pll }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(eta) \{}
+  \FunctionTok{c}\NormalTok{(}\AttributeTok{b =} \SpecialCharTok{{-}}\FunctionTok{exp}\NormalTok{(eta[}\DecValTok{1}\NormalTok{]), }\AttributeTok{c =} \FunctionTok{invlogit}\NormalTok{(eta[}\DecValTok{2}\NormalTok{]), }\AttributeTok{e =} \FunctionTok{exp}\NormalTok{(eta[}\DecValTok{3}\NormalTok{]))}
+\NormalTok{\}}
+
+\NormalTok{nll\_3pll\_one }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(eta, data) \{}
+\NormalTok{  par }\OtherTok{\textless{}{-}} \FunctionTok{eta\_to\_3pll}\NormalTok{(eta)}
+\NormalTok{  p }\OtherTok{\textless{}{-}} \FunctionTok{prob\_3pll}\NormalTok{(data}\SpecialCharTok{$}\NormalTok{dose, par)}
+  \SpecialCharTok{{-}}\FunctionTok{sum}\NormalTok{(}\FunctionTok{dbinom}\NormalTok{(data}\SpecialCharTok{$}\NormalTok{events, data}\SpecialCharTok{$}\NormalTok{total, p, }\AttributeTok{log =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{\}}
+
+\NormalTok{solve\_dose\_4pll }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(target, par) \{}
+\NormalTok{  b }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"b"}\NormalTok{]; c0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"c"}\NormalTok{]; d0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"d"}\NormalTok{]; e0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"e"}\NormalTok{]}
+  \ControlFlowTok{if}\NormalTok{ (target }\SpecialCharTok{\textless{}=} \FunctionTok{min}\NormalTok{(c0, d0) }\SpecialCharTok{||}\NormalTok{ target }\SpecialCharTok{\textgreater{}=} \FunctionTok{max}\NormalTok{(c0, d0)) }\FunctionTok{return}\NormalTok{(}\ConstantTok{NA\_real\_}\NormalTok{)}
+\NormalTok{  e0 }\SpecialCharTok{*}\NormalTok{ ((d0 }\SpecialCharTok{{-}}\NormalTok{ target) }\SpecialCharTok{/}\NormalTok{ (target }\SpecialCharTok{{-}}\NormalTok{ c0))}\SpecialCharTok{\^{}}\NormalTok{(}\DecValTok{1} \SpecialCharTok{/}\NormalTok{ b)}
+\NormalTok{\}}
+
+\NormalTok{solve\_dose\_3pll }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(target, par) \{}
+\NormalTok{  b }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"b"}\NormalTok{]; c0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"c"}\NormalTok{]; e0 }\OtherTok{\textless{}{-}}\NormalTok{ par[}\StringTok{"e"}\NormalTok{]}
+  \ControlFlowTok{if}\NormalTok{ (target }\SpecialCharTok{\textless{}=}\NormalTok{ c0 }\SpecialCharTok{||}\NormalTok{ target }\SpecialCharTok{\textgreater{}=} \DecValTok{1}\NormalTok{) }\FunctionTok{return}\NormalTok{(}\ConstantTok{NA\_real\_}\NormalTok{)}
+\NormalTok{  e0 }\SpecialCharTok{*}\NormalTok{ ((}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ target) }\SpecialCharTok{/}\NormalTok{ (target }\SpecialCharTok{{-}}\NormalTok{ c0))}\SpecialCharTok{\^{}}\NormalTok{(}\DecValTok{1} \SpecialCharTok{/}\NormalTok{ b)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{(a) 4pLL model fitted to all
+data}\label{a-4pll-model-fitted-to-all-data}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fit4 }\OtherTok{\textless{}{-}} \FunctionTok{optim}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FunctionTok{log}\NormalTok{(}\DecValTok{2}\NormalTok{), }\FunctionTok{logit}\NormalTok{(}\FloatTok{0.1}\NormalTok{), }\FunctionTok{logit}\NormalTok{(}\FloatTok{0.8}\NormalTok{), }\FunctionTok{log}\NormalTok{(}\DecValTok{1}\NormalTok{)),}
+\NormalTok{              nll\_4pll, }\AttributeTok{hessian =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{method =} \StringTok{"BFGS"}\NormalTok{,}
+              \AttributeTok{control =} \FunctionTok{list}\NormalTok{(}\AttributeTok{maxit =} \DecValTok{10000}\NormalTok{))}
+\NormalTok{par4 }\OtherTok{\textless{}{-}} \FunctionTok{eta\_to\_4pll}\NormalTok{(fit4}\SpecialCharTok{$}\NormalTok{par)}
+\FunctionTok{round}\NormalTok{(par4, }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       b       c       d       e 
+## -1.7881  0.0914  0.9853  0.8305
+\end{verbatim}
+
+The estimate \(b=-1.7881\) gives an increasing curve. The estimated
+background response is \(c=0.0914\), the upper asymptote is
+\(d=0.9853\), and \(e=0.8305\) is the midpoint dose between \(c\) and
+\(d\).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dose\_grid }\OtherTok{\textless{}{-}} \FunctionTok{exp}\NormalTok{(}\FunctionTok{seq}\NormalTok{(}\FunctionTok{log}\NormalTok{(}\FunctionTok{min}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{dose[dat}\SpecialCharTok{$}\NormalTok{dose }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{]) }\SpecialCharTok{/} \DecValTok{2}\NormalTok{),}
+                     \FunctionTok{log}\NormalTok{(}\FunctionTok{max}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{dose) }\SpecialCharTok{*} \FloatTok{1.2}\NormalTok{), }\AttributeTok{length.out =} \DecValTok{300}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{dose }\SpecialCharTok{+} \FloatTok{1e{-}4}\NormalTok{, dat}\SpecialCharTok{$}\NormalTok{prop, }\AttributeTok{log =} \StringTok{"x"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{,}
+     \AttributeTok{xlab =} \StringTok{"Dose (log scale)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Observed event proportion"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"4pLL fit, treatment ignored"}\NormalTok{)}
+\FunctionTok{lines}\NormalTok{(dose\_grid, }\FunctionTok{prob\_4pll}\NormalTok{(dose\_grid, par4), }\AttributeTok{col =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={4pLL model fitted to all binomial data.}]{output_files/output_files/figure-latex/part-a-plot-1.pdf}}
+\caption{4pLL model fitted to all binomial data.}
+\end{figure}
+
+\subsection{(b) BMD and BMDL for BMR =
+0.1}\label{b-bmd-and-bmdl-for-bmr-0.1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{bmd\_from\_eta }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(eta, }\AttributeTok{type =} \FunctionTok{c}\NormalTok{(}\StringTok{"added\_model"}\NormalTok{, }\StringTok{"added\_abs"}\NormalTok{, }\StringTok{"excess\_model"}\NormalTok{),}
+                         \AttributeTok{bmr =} \FloatTok{0.1}\NormalTok{, }\AttributeTok{p0\_abs =} \FloatTok{0.1}\NormalTok{) \{}
+\NormalTok{  type }\OtherTok{\textless{}{-}} \FunctionTok{match.arg}\NormalTok{(type)}
+\NormalTok{  par }\OtherTok{\textless{}{-}} \FunctionTok{eta\_to\_4pll}\NormalTok{(eta)}
+\NormalTok{  p0 }\OtherTok{\textless{}{-}} \ControlFlowTok{if}\NormalTok{ (type }\SpecialCharTok{==} \StringTok{"added\_abs"}\NormalTok{) p0\_abs }\ControlFlowTok{else}\NormalTok{ par[}\StringTok{"c"}\NormalTok{]}
+\NormalTok{  target }\OtherTok{\textless{}{-}} \ControlFlowTok{switch}\NormalTok{(type,}
+                   \AttributeTok{added\_model =}\NormalTok{ p0 }\SpecialCharTok{+}\NormalTok{ bmr,}
+                   \AttributeTok{added\_abs =}\NormalTok{ p0 }\SpecialCharTok{+}\NormalTok{ bmr,}
+                   \AttributeTok{excess\_model =}\NormalTok{ p0 }\SpecialCharTok{+}\NormalTok{ bmr }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p0))}
+  \FunctionTok{solve\_dose\_4pll}\NormalTok{(target, par)}
+\NormalTok{\}}
+
+\NormalTok{vcov4\_eta }\OtherTok{\textless{}{-}} \FunctionTok{solve}\NormalTok{(fit4}\SpecialCharTok{$}\NormalTok{hessian)}
+\NormalTok{bmd\_table }\OtherTok{\textless{}{-}} \FunctionTok{do.call}\NormalTok{(rbind, }\FunctionTok{lapply}\NormalTok{(}
+  \FunctionTok{c}\NormalTok{(}\StringTok{"added\_model"}\NormalTok{, }\StringTok{"added\_abs"}\NormalTok{, }\StringTok{"excess\_model"}\NormalTok{),}
+  \ControlFlowTok{function}\NormalTok{(tp) \{}
+\NormalTok{    est }\OtherTok{\textless{}{-}} \FunctionTok{bmd\_from\_eta}\NormalTok{(fit4}\SpecialCharTok{$}\NormalTok{par, tp)}
+\NormalTok{    grad }\OtherTok{\textless{}{-}}\NormalTok{ numDeriv}\SpecialCharTok{::}\FunctionTok{grad}\NormalTok{(}\ControlFlowTok{function}\NormalTok{(z) }\FunctionTok{bmd\_from\_eta}\NormalTok{(z, tp), fit4}\SpecialCharTok{$}\NormalTok{par)}
+\NormalTok{    se }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{drop}\NormalTok{(}\FunctionTok{t}\NormalTok{(grad) }\SpecialCharTok{\%*\%}\NormalTok{ vcov4\_eta }\SpecialCharTok{\%*\%}\NormalTok{ grad))}
+    \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{approach =}\NormalTok{ tp, }\AttributeTok{BMD =}\NormalTok{ est, }\AttributeTok{SE =}\NormalTok{ se,}
+               \AttributeTok{BMDL =} \FunctionTok{max}\NormalTok{(}\DecValTok{0}\NormalTok{, est }\SpecialCharTok{{-}} \FunctionTok{qnorm}\NormalTok{(}\FloatTok{0.95}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ se))}
+\NormalTok{  \}}
+\NormalTok{))}
+\NormalTok{bmd\_table[, }\FunctionTok{c}\NormalTok{(}\StringTok{"BMD"}\NormalTok{, }\StringTok{"SE"}\NormalTok{, }\StringTok{"BMDL"}\NormalTok{)] }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(bmd\_table[, }\FunctionTok{c}\NormalTok{(}\StringTok{"BMD"}\NormalTok{, }\StringTok{"SE"}\NormalTok{, }\StringTok{"BMDL"}\NormalTok{)], }\DecValTok{4}\NormalTok{)}
+\NormalTok{bmd\_table}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        approach    BMD     SE   BMDL
+## e   added_model 0.2607 0.0470 0.1834
+## e1    added_abs 0.2747 0.0450 0.2007
+## e2 excess_model 0.2455 0.0445 0.1723
+\end{verbatim}
+
+The absolute-background added-risk target is slightly higher than the
+model-based added-risk target, so its BMD is slightly larger. The
+excess-risk target is lower here, so its BMD is slightly smaller.
+
+\subsection{(c) ALEC for lambda = 0.6}\label{c-alec-for-lambda-0.6}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{alec\_06 }\OtherTok{\textless{}{-}} \FunctionTok{solve\_dose\_4pll}\NormalTok{(}\FloatTok{0.6}\NormalTok{, par4)}
+\FunctionTok{round}\NormalTok{(alec\_06, }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      e 
+## 0.9701
+\end{verbatim}
+
+The fitted curve reaches response probability \(0.6\) at dose 0.9701.
+
+\subsection{(d) Separate 3pLL curves by
+treatment}\label{d-separate-3pll-curves-by-treatment}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fits3 }\OtherTok{\textless{}{-}} \FunctionTok{lapply}\NormalTok{(}\FunctionTok{split}\NormalTok{(dat, dat}\SpecialCharTok{$}\NormalTok{treat), }\ControlFlowTok{function}\NormalTok{(dd) \{}
+\NormalTok{  start\_c }\OtherTok{\textless{}{-}} \FunctionTok{max}\NormalTok{(}\FloatTok{0.02}\NormalTok{, dd}\SpecialCharTok{$}\NormalTok{events[dd}\SpecialCharTok{$}\NormalTok{dose }\SpecialCharTok{==} \DecValTok{0}\NormalTok{] }\SpecialCharTok{/}\NormalTok{ dd}\SpecialCharTok{$}\NormalTok{total[dd}\SpecialCharTok{$}\NormalTok{dose }\SpecialCharTok{==} \DecValTok{0}\NormalTok{])}
+  \FunctionTok{optim}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FunctionTok{log}\NormalTok{(}\DecValTok{2}\NormalTok{), }\FunctionTok{logit}\NormalTok{(start\_c), }\FunctionTok{log}\NormalTok{(}\DecValTok{1}\NormalTok{)),}
+\NormalTok{        nll\_3pll\_one, }\AttributeTok{data =}\NormalTok{ dd, }\AttributeTok{hessian =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{method =} \StringTok{"BFGS"}\NormalTok{,}
+        \AttributeTok{control =} \FunctionTok{list}\NormalTok{(}\AttributeTok{maxit =} \DecValTok{10000}\NormalTok{))}
+\NormalTok{\})}
+\NormalTok{par3 }\OtherTok{\textless{}{-}} \FunctionTok{do.call}\NormalTok{(rbind, }\FunctionTok{lapply}\NormalTok{(fits3, }\ControlFlowTok{function}\NormalTok{(fit) }\FunctionTok{eta\_to\_3pll}\NormalTok{(fit}\SpecialCharTok{$}\NormalTok{par)))}
+\FunctionTok{round}\NormalTok{(par3, }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##          b      c      e
+## T1 -1.7299 0.0407 0.7982
+## T2 -1.6947 0.1730 1.3653
+## T3 -1.9218 0.0616 0.6546
+\end{verbatim}
+
+T2 has the largest background parameter \(c\) and the largest \(e\), so
+it starts higher and is shifted furthest right. T3 has the smallest
+\(e\), so it is shifted left. Fixing \(d=1\) is plausible because the
+pooled 4pLL estimate of \(d\) is already close to one.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cols }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\AttributeTok{T1 =} \StringTok{"blue"}\NormalTok{, }\AttributeTok{T2 =} \StringTok{"red"}\NormalTok{, }\AttributeTok{T3 =} \StringTok{"darkgreen"}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{dose }\SpecialCharTok{+} \FloatTok{1e{-}4}\NormalTok{, dat}\SpecialCharTok{$}\NormalTok{prop, }\AttributeTok{log =} \StringTok{"x"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =}\NormalTok{ cols[dat}\SpecialCharTok{$}\NormalTok{treat],}
+     \AttributeTok{xlab =} \StringTok{"Dose (log scale)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Observed event proportion"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Separate 3pLL fits"}\NormalTok{)}
+\ControlFlowTok{for}\NormalTok{ (tr }\ControlFlowTok{in} \FunctionTok{rownames}\NormalTok{(par3)) \{}
+  \FunctionTok{lines}\NormalTok{(dose\_grid, }\FunctionTok{prob\_3pll}\NormalTok{(dose\_grid, par3[tr, ]), }\AttributeTok{col =}\NormalTok{ cols[tr], }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\NormalTok{\}}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"bottomright"}\NormalTok{, }\AttributeTok{legend =} \FunctionTok{rownames}\NormalTok{(par3), }\AttributeTok{col =}\NormalTok{ cols, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{,}
+       \AttributeTok{lty =} \DecValTok{1}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Separate 3pLL fits by treatment.}]{output_files/output_files/figure-latex/part-d-plot-1.pdf}}
+\caption{Separate 3pLL fits by treatment.}
+\end{figure}
+
+\subsection{(e) Relative ED20 and absolute
+ED20}\label{e-relative-ed20-and-absolute-ed20}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ed\_table }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{treat =} \FunctionTok{rownames}\NormalTok{(par3),}
+  \AttributeTok{relative\_ED20 =} \FunctionTok{apply}\NormalTok{(par3, }\DecValTok{1}\NormalTok{, }\ControlFlowTok{function}\NormalTok{(p) }\FunctionTok{solve\_dose\_3pll}\NormalTok{(p[}\StringTok{"c"}\NormalTok{] }\SpecialCharTok{+} \FloatTok{0.2} \SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ p[}\StringTok{"c"}\NormalTok{]), p)),}
+  \AttributeTok{absolute\_ED20 =} \FunctionTok{apply}\NormalTok{(par3, }\DecValTok{1}\NormalTok{, }\ControlFlowTok{function}\NormalTok{(p) }\FunctionTok{solve\_dose\_3pll}\NormalTok{(}\FloatTok{0.2}\NormalTok{, p))}
+\NormalTok{)}
+\NormalTok{ed\_table[, }\FunctionTok{c}\NormalTok{(}\StringTok{"relative\_ED20"}\NormalTok{, }\StringTok{"absolute\_ED20"}\NormalTok{)] }\OtherTok{\textless{}{-}}
+  \FunctionTok{round}\NormalTok{(ed\_table[, }\FunctionTok{c}\NormalTok{(}\StringTok{"relative\_ED20"}\NormalTok{, }\StringTok{"absolute\_ED20"}\NormalTok{)], }\DecValTok{4}\NormalTok{)}
+\NormalTok{ed\_table}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    treat relative_ED20 absolute_ED20
+## T1    T1        0.3582        0.3140
+## T2    T2        0.6025        0.1847
+## T3    T3        0.3182        0.2627
+\end{verbatim}
+
+The relative ED20 values compare the same fractional increase above each
+treatment-specific background. The absolute ED20 values compare the same
+absolute response level. For T2 the background response is already close
+to 0.2, so the absolute ED20 is much smaller than the relative ED20.
+
+\subsection{\texorpdfstring{(f) Comparing \(c\) by differences and \(e\)
+by
+ratios}{(f) Comparing c by differences and e by ratios}}\label{f-comparing-c-by-differences-and-e-by-ratios}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pair\_names }\OtherTok{\textless{}{-}} \FunctionTok{combn}\NormalTok{(}\FunctionTok{rownames}\NormalTok{(par3), }\DecValTok{2}\NormalTok{, }\AttributeTok{simplify =} \ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{contrast\_table }\OtherTok{\textless{}{-}} \FunctionTok{do.call}\NormalTok{(rbind, }\FunctionTok{lapply}\NormalTok{(pair\_names, }\ControlFlowTok{function}\NormalTok{(pair) \{}
+\NormalTok{  p1 }\OtherTok{\textless{}{-}}\NormalTok{ par3[pair[}\DecValTok{1}\NormalTok{], ]; p2 }\OtherTok{\textless{}{-}}\NormalTok{ par3[pair[}\DecValTok{2}\NormalTok{], ]}
+  \FunctionTok{data.frame}\NormalTok{(}
+    \AttributeTok{comparison =} \FunctionTok{paste}\NormalTok{(pair, }\AttributeTok{collapse =} \StringTok{" {-} "}\NormalTok{),}
+    \AttributeTok{c\_difference =}\NormalTok{ p1[}\StringTok{"c"}\NormalTok{] }\SpecialCharTok{{-}}\NormalTok{ p2[}\StringTok{"c"}\NormalTok{],}
+    \AttributeTok{e\_ratio =}\NormalTok{ p1[}\StringTok{"e"}\NormalTok{] }\SpecialCharTok{/}\NormalTok{ p2[}\StringTok{"e"}\NormalTok{]}
+\NormalTok{  )}
+\NormalTok{\}))}
+\NormalTok{contrast\_table[, }\FunctionTok{c}\NormalTok{(}\StringTok{"c\_difference"}\NormalTok{, }\StringTok{"e\_ratio"}\NormalTok{)] }\OtherTok{\textless{}{-}}
+  \FunctionTok{round}\NormalTok{(contrast\_table[, }\FunctionTok{c}\NormalTok{(}\StringTok{"c\_difference"}\NormalTok{, }\StringTok{"e\_ratio"}\NormalTok{)], }\DecValTok{4}\NormalTok{)}
+\NormalTok{contrast\_table}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    comparison c_difference e_ratio
+## c     T1 - T2      -0.1324  0.5846
+## c1    T1 - T3      -0.0209  1.2194
+## c2    T2 - T3       0.1114  2.0858
+\end{verbatim}
+
+T2 has the largest background response, so differences involving T2 are
+most pronounced for \(c\). The \(e\)-ratios show that T2 is shifted to
+the right relative to T1 and T3, while T3 is shifted left relative to
+T1.
+
+\subsection{\texorpdfstring{(g) Shared \(b\) and \(c\),
+treatment-specific
+\(e\)}{(g) Shared b and c, treatment-specific e}}\label{g-shared-b-and-c-treatment-specific-e}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{eta\_to\_shared }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(eta) \{}
+  \FunctionTok{c}\NormalTok{(}\AttributeTok{b =} \SpecialCharTok{{-}}\FunctionTok{exp}\NormalTok{(eta[}\DecValTok{1}\NormalTok{]), }\AttributeTok{c =} \FunctionTok{invlogit}\NormalTok{(eta[}\DecValTok{2}\NormalTok{]),}
+    \AttributeTok{e\_T1 =} \FunctionTok{exp}\NormalTok{(eta[}\DecValTok{3}\NormalTok{]), }\AttributeTok{e\_T2 =} \FunctionTok{exp}\NormalTok{(eta[}\DecValTok{4}\NormalTok{]), }\AttributeTok{e\_T3 =} \FunctionTok{exp}\NormalTok{(eta[}\DecValTok{5}\NormalTok{]))}
+\NormalTok{\}}
+
+\NormalTok{nll\_shared }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(eta) \{}
+\NormalTok{  pp }\OtherTok{\textless{}{-}} \FunctionTok{eta\_to\_shared}\NormalTok{(eta)}
+\NormalTok{  ans }\OtherTok{\textless{}{-}} \DecValTok{0}
+  \ControlFlowTok{for}\NormalTok{ (tr }\ControlFlowTok{in} \FunctionTok{levels}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{treat)) \{}
+\NormalTok{    sub }\OtherTok{\textless{}{-}}\NormalTok{ dat[dat}\SpecialCharTok{$}\NormalTok{treat }\SpecialCharTok{==}\NormalTok{ tr, ]}
+\NormalTok{    par }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\AttributeTok{b =} \FunctionTok{unname}\NormalTok{(pp[}\StringTok{"b"}\NormalTok{]), }\AttributeTok{c =} \FunctionTok{unname}\NormalTok{(pp[}\StringTok{"c"}\NormalTok{]),}
+             \AttributeTok{e =} \FunctionTok{unname}\NormalTok{(pp[}\FunctionTok{paste0}\NormalTok{(}\StringTok{"e\_"}\NormalTok{, tr)]))}
+\NormalTok{    p }\OtherTok{\textless{}{-}} \FunctionTok{prob\_3pll}\NormalTok{(sub}\SpecialCharTok{$}\NormalTok{dose, par)}
+\NormalTok{    ans }\OtherTok{\textless{}{-}}\NormalTok{ ans }\SpecialCharTok{{-}} \FunctionTok{sum}\NormalTok{(}\FunctionTok{dbinom}\NormalTok{(sub}\SpecialCharTok{$}\NormalTok{events, sub}\SpecialCharTok{$}\NormalTok{total, p, }\AttributeTok{log =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{  \}}
+\NormalTok{  ans}
+\NormalTok{\}}
+
+\NormalTok{start\_shared }\OtherTok{\textless{}{-}} \FunctionTok{unname}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FunctionTok{log}\NormalTok{(}\FunctionTok{mean}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{par3[, }\StringTok{"b"}\NormalTok{])), }\FunctionTok{logit}\NormalTok{(}\FunctionTok{mean}\NormalTok{(par3[, }\StringTok{"c"}\NormalTok{])),}
+                         \FunctionTok{log}\NormalTok{(par3[, }\StringTok{"e"}\NormalTok{])))}
+\NormalTok{fit\_shared }\OtherTok{\textless{}{-}} \FunctionTok{optim}\NormalTok{(start\_shared, nll\_shared, }\AttributeTok{hessian =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{method =} \StringTok{"BFGS"}\NormalTok{,}
+                    \AttributeTok{control =} \FunctionTok{list}\NormalTok{(}\AttributeTok{maxit =} \DecValTok{10000}\NormalTok{))}
+\NormalTok{par\_shared }\OtherTok{\textless{}{-}} \FunctionTok{eta\_to\_shared}\NormalTok{(fit\_shared}\SpecialCharTok{$}\NormalTok{par)}
+\FunctionTok{round}\NormalTok{(par\_shared, }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       b       c    e_T1    e_T2    e_T3 
+## -1.7315  0.0929  0.8605  1.1789  0.6774
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{dose }\SpecialCharTok{+} \FloatTok{1e{-}4}\NormalTok{, dat}\SpecialCharTok{$}\NormalTok{prop, }\AttributeTok{log =} \StringTok{"x"}\NormalTok{, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{, }\AttributeTok{col =}\NormalTok{ cols[dat}\SpecialCharTok{$}\NormalTok{treat],}
+     \AttributeTok{xlab =} \StringTok{"Dose (log scale)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Observed event proportion"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Shared b and c, separate e"}\NormalTok{)}
+\ControlFlowTok{for}\NormalTok{ (tr }\ControlFlowTok{in} \FunctionTok{levels}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{treat)) \{}
+\NormalTok{  ptmp }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\AttributeTok{b =} \FunctionTok{unname}\NormalTok{(par\_shared[}\StringTok{"b"}\NormalTok{]), }\AttributeTok{c =} \FunctionTok{unname}\NormalTok{(par\_shared[}\StringTok{"c"}\NormalTok{]),}
+            \AttributeTok{e =} \FunctionTok{unname}\NormalTok{(par\_shared[}\FunctionTok{paste0}\NormalTok{(}\StringTok{"e\_"}\NormalTok{, tr)]))}
+  \FunctionTok{lines}\NormalTok{(dose\_grid, }\FunctionTok{prob\_3pll}\NormalTok{(dose\_grid, ptmp), }\AttributeTok{col =}\NormalTok{ cols[tr], }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\NormalTok{\}}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"bottomright"}\NormalTok{, }\AttributeTok{legend =} \FunctionTok{levels}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{treat), }\AttributeTok{col =}\NormalTok{ cols, }\AttributeTok{pch =} \DecValTok{19}\NormalTok{,}
+       \AttributeTok{lty =} \DecValTok{1}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={3pLL fits with shared b and c, and treatment-specific e.}]{output_files/output_files/figure-latex/part-g-plot-1.pdf}}
+\caption{3pLL fits with shared b and c, and treatment-specific e.}
+\end{figure}
+
+Compared with the separate model, these curves share the same slope and
+background response. Only their horizontal locations differ. The common
+background estimate is \(0.0929\), which lies between the separate
+background estimates.
+
+\subsection{(h) Likelihood-ratio test}\label{h-likelihood-ratio-test}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{nll\_sep }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(}\FunctionTok{sapply}\NormalTok{(fits3, }\StringTok{\textasciigrave{}}\AttributeTok{[[}\StringTok{\textasciigrave{}}\NormalTok{, }\StringTok{"value"}\NormalTok{))}
+\NormalTok{nll\_red }\OtherTok{\textless{}{-}}\NormalTok{ fit\_shared}\SpecialCharTok{$}\NormalTok{value}
+\NormalTok{lrt }\OtherTok{\textless{}{-}} \DecValTok{2} \SpecialCharTok{*}\NormalTok{ (nll\_red }\SpecialCharTok{{-}}\NormalTok{ nll\_sep)}
+\NormalTok{lrt\_table }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{model\_separate\_nll =}\NormalTok{ nll\_sep,}
+  \AttributeTok{model\_shared\_nll =}\NormalTok{ nll\_red,}
+  \AttributeTok{statistic =}\NormalTok{ lrt,}
+  \AttributeTok{df =} \DecValTok{4}\NormalTok{,}
+  \AttributeTok{p\_value =} \FunctionTok{pchisq}\NormalTok{(lrt, }\AttributeTok{df =} \DecValTok{4}\NormalTok{, }\AttributeTok{lower.tail =} \ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{)}
+\NormalTok{lrt\_table[, }\FunctionTok{c}\NormalTok{(}\StringTok{"model\_separate\_nll"}\NormalTok{, }\StringTok{"model\_shared\_nll"}\NormalTok{, }\StringTok{"statistic"}\NormalTok{, }\StringTok{"p\_value"}\NormalTok{)] }\OtherTok{\textless{}{-}}
+  \FunctionTok{round}\NormalTok{(lrt\_table[, }\FunctionTok{c}\NormalTok{(}\StringTok{"model\_separate\_nll"}\NormalTok{, }\StringTok{"model\_shared\_nll"}\NormalTok{, }\StringTok{"statistic"}\NormalTok{, }\StringTok{"p\_value"}\NormalTok{)], }\DecValTok{4}\NormalTok{)}
+\NormalTok{lrt\_table}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   model_separate_nll model_shared_nll statistic df p_value
+## 1            40.3469          43.9902    7.2865  4  0.1215
+\end{verbatim}
+
+The likelihood-ratio test gives \(p=0.1215\). At the 5 percent level
+there is no significant evidence against the reduced model with common
+\(b\) and \(c\) and treatment-specific \(e\). The simpler model is
+therefore acceptable for these data.
+
+\end{document}

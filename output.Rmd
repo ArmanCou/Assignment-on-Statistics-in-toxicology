@@ -1,0 +1,275 @@
+---
+title: "Sheet 5 (Exercise 16)"
+author: "Abul Hossain"
+date: "`r Sys.Date()`"
+output:
+  html_document: default
+  word_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r echo=TRUE}
+install.packages("drc")
+```
+```{r}
+load("C:/Users/USER/OneDrive/Desktop/Sheet 5(Exercise 16)/Sheet 5 (Exercise 16)/Binomial-DoseResponse.RData")
+dat <- binom.events
+dat$prop <- dat$events / dat$total
+dat
+```
+
+The binomial likelihood is maximized directly. For the 4pLL model the response probability is
+
+\[
+p(x)=c+\frac{d-c}{1+(x/e)^b}.
+\]
+
+At dose zero the limiting response is \(c\). Transformed parameters are used so that the fitted probabilities stay in \((0,1)\), \(e>0\), and the fitted curves are increasing.
+
+```{r functions}
+logit <- function(z) log(z / (1 - z))
+invlogit <- function(z) 1 / (1 + exp(-z))
+
+prob_4pll <- function(dose, par) {
+  b <- par["b"]; c0 <- par["c"]; d0 <- par["d"]; e0 <- par["e"]
+  p <- c0 + (d0 - c0) / (1 + (dose / e0)^b)
+  p[dose == 0] <- c0
+  pmin(pmax(p, 1e-8), 1 - 1e-8)
+}
+
+eta_to_4pll <- function(eta) {
+  c0 <- invlogit(eta[2])
+  d0 <- c0 + (1 - c0) * invlogit(eta[3])
+  c(b = -exp(eta[1]), c = c0, d = d0, e = exp(eta[4]))
+}
+
+nll_4pll <- function(eta, data = dat) {
+  par <- eta_to_4pll(eta)
+  p <- prob_4pll(data$dose, par)
+  -sum(dbinom(data$events, data$total, p, log = TRUE))
+}
+
+prob_3pll <- function(dose, par) {
+  b <- par["b"]; c0 <- par["c"]; e0 <- par["e"]
+  p <- c0 + (1 - c0) / (1 + (dose / e0)^b)
+  p[dose == 0] <- c0
+  pmin(pmax(p, 1e-8), 1 - 1e-8)
+}
+
+eta_to_3pll <- function(eta) {
+  c(b = -exp(eta[1]), c = invlogit(eta[2]), e = exp(eta[3]))
+}
+
+nll_3pll_one <- function(eta, data) {
+  par <- eta_to_3pll(eta)
+  p <- prob_3pll(data$dose, par)
+  -sum(dbinom(data$events, data$total, p, log = TRUE))
+}
+
+solve_dose_4pll <- function(target, par) {
+  b <- par["b"]; c0 <- par["c"]; d0 <- par["d"]; e0 <- par["e"]
+  if (target <= min(c0, d0) || target >= max(c0, d0)) return(NA_real_)
+  e0 * ((d0 - target) / (target - c0))^(1 / b)
+}
+
+solve_dose_3pll <- function(target, par) {
+  b <- par["b"]; c0 <- par["c"]; e0 <- par["e"]
+  if (target <= c0 || target >= 1) return(NA_real_)
+  e0 * ((1 - target) / (target - c0))^(1 / b)
+}
+```
+
+## (a) 4pLL model fitted to all data
+
+```{r part-a}
+fit4 <- optim(c(log(2), logit(0.1), logit(0.8), log(1)),
+              nll_4pll, hessian = TRUE, method = "BFGS",
+              control = list(maxit = 10000))
+par4 <- eta_to_4pll(fit4$par)
+round(par4, 4)
+```
+
+The estimate \(b=-1.7881\) gives an increasing curve. The estimated background response is \(c=0.0914\), the upper asymptote is \(d=0.9853\), and \(e=0.8305\) is the midpoint dose between \(c\) and \(d\).
+
+```{r part-a-plot, fig.cap="4pLL model fitted to all binomial data."}
+dose_grid <- exp(seq(log(min(dat$dose[dat$dose > 0]) / 2),
+                     log(max(dat$dose) * 1.2), length.out = 300))
+plot(dat$dose + 1e-4, dat$prop, log = "x", pch = 19,
+     xlab = "Dose (log scale)", ylab = "Observed event proportion",
+     main = "4pLL fit, treatment ignored")
+lines(dose_grid, prob_4pll(dose_grid, par4), col = "blue", lwd = 2)
+```
+
+## (b) BMD and BMDL for BMR = 0.1
+
+```{r part-b}
+bmd_from_eta <- function(eta, type = c("added_model", "added_abs", "excess_model"),
+                         bmr = 0.1, p0_abs = 0.1) {
+  type <- match.arg(type)
+  par <- eta_to_4pll(eta)
+  p0 <- if (type == "added_abs") p0_abs else par["c"]
+  target <- switch(type,
+                   added_model = p0 + bmr,
+                   added_abs = p0 + bmr,
+                   excess_model = p0 + bmr * (1 - p0))
+  solve_dose_4pll(target, par)
+}
+
+vcov4_eta <- solve(fit4$hessian)
+bmd_table <- do.call(rbind, lapply(
+  c("added_model", "added_abs", "excess_model"),
+  function(tp) {
+    est <- bmd_from_eta(fit4$par, tp)
+    grad <- numDeriv::grad(function(z) bmd_from_eta(z, tp), fit4$par)
+    se <- sqrt(drop(t(grad) %*% vcov4_eta %*% grad))
+    data.frame(approach = tp, BMD = est, SE = se,
+               BMDL = max(0, est - qnorm(0.95) * se))
+  }
+))
+bmd_table[, c("BMD", "SE", "BMDL")] <- round(bmd_table[, c("BMD", "SE", "BMDL")], 4)
+bmd_table
+```
+
+The absolute-background added-risk target is slightly higher than the model-based added-risk target, so its BMD is slightly larger. The excess-risk target is lower here, so its BMD is slightly smaller.
+
+## (c) ALEC for lambda = 0.6
+
+```{r part-c}
+alec_06 <- solve_dose_4pll(0.6, par4)
+round(alec_06, 4)
+```
+
+The fitted curve reaches response probability \(0.6\) at dose `r round(alec_06, 4)`.
+
+## (d) Separate 3pLL curves by treatment
+
+```{r part-d}
+fits3 <- lapply(split(dat, dat$treat), function(dd) {
+  start_c <- max(0.02, dd$events[dd$dose == 0] / dd$total[dd$dose == 0])
+  optim(c(log(2), logit(start_c), log(1)),
+        nll_3pll_one, data = dd, hessian = TRUE, method = "BFGS",
+        control = list(maxit = 10000))
+})
+par3 <- do.call(rbind, lapply(fits3, function(fit) eta_to_3pll(fit$par)))
+round(par3, 4)
+```
+
+T2 has the largest background parameter \(c\) and the largest \(e\), so it starts higher and is shifted furthest right. T3 has the smallest \(e\), so it is shifted left. Fixing \(d=1\) is plausible because the pooled 4pLL estimate of \(d\) is already close to one.
+
+```{r part-d-plot, fig.cap="Separate 3pLL fits by treatment."}
+cols <- c(T1 = "blue", T2 = "red", T3 = "darkgreen")
+plot(dat$dose + 1e-4, dat$prop, log = "x", pch = 19, col = cols[dat$treat],
+     xlab = "Dose (log scale)", ylab = "Observed event proportion",
+     main = "Separate 3pLL fits")
+for (tr in rownames(par3)) {
+  lines(dose_grid, prob_3pll(dose_grid, par3[tr, ]), col = cols[tr], lwd = 2)
+}
+legend("bottomright", legend = rownames(par3), col = cols, pch = 19,
+       lty = 1, bty = "n")
+```
+
+## (e) Relative ED20 and absolute ED20
+
+```{r part-e}
+ed_table <- data.frame(
+  treat = rownames(par3),
+  relative_ED20 = apply(par3, 1, function(p) solve_dose_3pll(p["c"] + 0.2 * (1 - p["c"]), p)),
+  absolute_ED20 = apply(par3, 1, function(p) solve_dose_3pll(0.2, p))
+)
+ed_table[, c("relative_ED20", "absolute_ED20")] <-
+  round(ed_table[, c("relative_ED20", "absolute_ED20")], 4)
+ed_table
+```
+
+The relative ED20 values compare the same fractional increase above each treatment-specific background. The absolute ED20 values compare the same absolute response level. For T2 the background response is already close to 0.2, so the absolute ED20 is much smaller than the relative ED20.
+
+## (f) Comparing \(c\) by differences and \(e\) by ratios
+
+```{r part-f}
+pair_names <- combn(rownames(par3), 2, simplify = FALSE)
+contrast_table <- do.call(rbind, lapply(pair_names, function(pair) {
+  p1 <- par3[pair[1], ]; p2 <- par3[pair[2], ]
+  data.frame(
+    comparison = paste(pair, collapse = " - "),
+    c_difference = p1["c"] - p2["c"],
+    e_ratio = p1["e"] / p2["e"]
+  )
+}))
+contrast_table[, c("c_difference", "e_ratio")] <-
+  round(contrast_table[, c("c_difference", "e_ratio")], 4)
+contrast_table
+```
+
+T2 has the largest background response, so differences involving T2 are most pronounced for \(c\). The \(e\)-ratios show that T2 is shifted to the right relative to T1 and T3, while T3 is shifted left relative to T1.
+
+## (g) Shared \(b\) and \(c\), treatment-specific \(e\)
+
+```{r part-g}
+eta_to_shared <- function(eta) {
+  c(b = -exp(eta[1]), c = invlogit(eta[2]),
+    e_T1 = exp(eta[3]), e_T2 = exp(eta[4]), e_T3 = exp(eta[5]))
+}
+
+nll_shared <- function(eta) {
+  pp <- eta_to_shared(eta)
+  ans <- 0
+  for (tr in levels(dat$treat)) {
+    sub <- dat[dat$treat == tr, ]
+    par <- c(b = unname(pp["b"]), c = unname(pp["c"]),
+             e = unname(pp[paste0("e_", tr)]))
+    p <- prob_3pll(sub$dose, par)
+    ans <- ans - sum(dbinom(sub$events, sub$total, p, log = TRUE))
+  }
+  ans
+}
+
+start_shared <- unname(c(log(mean(-par3[, "b"])), logit(mean(par3[, "c"])),
+                         log(par3[, "e"])))
+fit_shared <- optim(start_shared, nll_shared, hessian = TRUE, method = "BFGS",
+                    control = list(maxit = 10000))
+par_shared <- eta_to_shared(fit_shared$par)
+round(par_shared, 4)
+```
+
+```{r part-g-plot, fig.cap="3pLL fits with shared b and c, and treatment-specific e."}
+plot(dat$dose + 1e-4, dat$prop, log = "x", pch = 19, col = cols[dat$treat],
+     xlab = "Dose (log scale)", ylab = "Observed event proportion",
+     main = "Shared b and c, separate e")
+for (tr in levels(dat$treat)) {
+  ptmp <- c(b = unname(par_shared["b"]), c = unname(par_shared["c"]),
+            e = unname(par_shared[paste0("e_", tr)]))
+  lines(dose_grid, prob_3pll(dose_grid, ptmp), col = cols[tr], lwd = 2)
+}
+legend("bottomright", legend = levels(dat$treat), col = cols, pch = 19,
+       lty = 1, bty = "n")
+```
+
+Compared with the separate model, these curves share the same slope and background response. Only their horizontal locations differ. The common background estimate is \(0.0929\), which lies between the separate background estimates.
+
+## (h) Likelihood-ratio test
+
+```{r part-h}
+nll_sep <- sum(sapply(fits3, `[[`, "value"))
+nll_red <- fit_shared$value
+lrt <- 2 * (nll_red - nll_sep)
+lrt_table <- data.frame(
+  model_separate_nll = nll_sep,
+  model_shared_nll = nll_red,
+  statistic = lrt,
+  df = 4,
+  p_value = pchisq(lrt, df = 4, lower.tail = FALSE)
+)
+lrt_table[, c("model_separate_nll", "model_shared_nll", "statistic", "p_value")] <-
+  round(lrt_table[, c("model_separate_nll", "model_shared_nll", "statistic", "p_value")], 4)
+lrt_table
+```
+
+The likelihood-ratio test gives \(p=0.1215\). At the 5 percent level there is no significant evidence against the reduced model with common \(b\) and \(c\) and treatment-specific \(e\). The simpler model is therefore acceptable for these data.
+
+
+
+
